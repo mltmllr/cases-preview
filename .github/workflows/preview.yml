@@ -1,0 +1,60 @@
+name: Preview to GitHub Pages
+
+# Builds the branch below from mltmllr/cases and publishes it on this repo's Pages URL.
+# Run again (Actions -> Run workflow) after the branch changes.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch of mltmllr/cases to preview
+        default: portfolio-update
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          repository: mltmllr/cases
+          ref: ${{ inputs.ref || 'portfolio-update' }}
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Base path from this repository's name
+        run: echo "SITE_BASE=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_ENV"
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Build
+        run: npm run build
+      - name: Test (including dist/ checks)
+        run: npm test
+      - name: Linkcheck
+        run: npm run check:links -- dist --site https://mltmllr.github.io --base "$SITE_BASE"
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
