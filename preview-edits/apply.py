@@ -84,7 +84,7 @@ EDITS = [
     (
         "tests/dist.test.ts",
         r"""  assert.match(dl, /No more alignment rounds/);""",
-        r"""  assert.match(dl, /Fewer QA rounds between analysts and developers\.");
+        r"""  assert.match(dl, /Fewer QA rounds between analysts and developers\./);
   assert.doesNotMatch(dl, /No more alignment rounds/);""",
     ),
 ]
