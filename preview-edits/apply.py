@@ -11,7 +11,7 @@ EDITS = [
     (
         "src/pages/index.astro",
         r"""<p class="hero-sub">Tools, workflows and systems I designed for measurement and AI agents. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.</p>""",
-        r"""<p class="hero-sub" style="margin-bottom: var(--au-space-4)">I design tools and workflows that help digital analytics teams find tracking and consent issues, check data layer implementations, and make QA repeatable.</p>
+        r"""<p class="hero-sub">I design tools and workflows that help digital analytics teams find tracking and consent issues, check data layer implementations, and make QA repeatable.</p>
     <p class="hero-sub">AI coding agents build the tools to my specifications. I test the results and decide what ships.</p>""",
     ),
     # 2) Custom Agent OS: Privatemode routing is in development, current and planned functions separated
