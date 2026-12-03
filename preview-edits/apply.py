@@ -48,12 +48,24 @@ EDITS = [
         r"""title: 'No more alignment rounds with the client’s developers.',""",
         r"""title: 'Fewer QA rounds between analysts and developers.',""",
     ),
+    # 4) Home Stack/Toolbox: confidential computing marked as Privatemode in development (added 3 December 2026)
+    (
+        "src/pages/index.astro",
+        r"""Content Security Policy (CSP), confidential computing'],""",
+        r"""Content Security Policy (CSP), confidential computing (Privatemode integration in development)'],""",
+    ),
     # Tests of the source repo follow the new texts
     (
         "tests/dist.test.ts",
         r"""assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);""",
         r"""assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I design, specify and validate tools for digital analytics\. AI coding agents implement them; I review the results and decide what ships\./);
   assert.doesNotMatch(html, /analytics consultant, not a software developer/);""",
+    ),
+    (
+        "tests/dist.test.ts",
+        r"""  assert.match(html, /Built with AI coding agents/);""",
+        r"""  assert.match(html, /Built with AI coding agents/);
+  assert.match(main(html), /Content Security Policy \(CSP\), confidential computing \(Privatemode integration in development\)<\/span>/);""",
     ),
     (
         "tests/dist.test.ts",
