@@ -1,6 +1,7 @@
 name: Preview to GitHub Pages
 
 # Builds the branch below from mltmllr/cases and publishes it on this repo's Pages URL.
+# Preview-only text edits from preview-edits/apply.py are applied before the build; mltmllr/cases is never changed.
 # Run again (Actions -> Run workflow) after the branch changes.
 on:
   push:
@@ -29,6 +30,14 @@ jobs:
         with:
           repository: mltmllr/cases
           ref: ${{ inputs.ref || 'portfolio-update' }}
+          persist-credentials: false
+      - name: Checkout preview edits
+        uses: actions/checkout@v7
+        with:
+          path: .preview-repo
+          persist-credentials: false
+      - name: Apply preview-only text edits
+        run: python3 .preview-repo/preview-edits/apply.py .
       - name: Setup Node
         uses: actions/setup-node@v7
         with:

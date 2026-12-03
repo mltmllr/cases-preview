@@ -8,4 +8,8 @@ Preview of [mltmllr/cases](https://github.com/mltmllr/cases), built from the bra
 - To refresh after the branch changes: Actions -> Preview to GitHub Pages -> Run workflow.
 - Delete this repository once the PR is merged.
 
-Last rebuild requested for `portfolio-update` at 917122d (final update round).
+## Preview-only text edits (3 December 2026)
+
+`preview-edits/apply.py` changes three texts in the checked-out source before the build (home hero sentence, Privatemode as in development on the Custom Agent OS page, DataLayer key-benefit heading) and adjusts the matching dist tests. Each old text must match exactly once, otherwise the build fails. These edits exist only in this preview; `mltmllr/cases` is unchanged. If Malte approves them, they have to be carried into `mltmllr/cases` separately.
+
+Last rebuild requested for `portfolio-update` at 917122d plus the preview-only text edits.
