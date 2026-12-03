@@ -7,11 +7,12 @@ import sys
 from pathlib import Path
 
 EDITS = [
-    # 1) Home: new role sentence, rest of the hero unchanged
+    # 1) Home: the whole hero intro replaced by two paragraphs (3 December 2026); heading and rest of the hero unchanged
     (
         "src/pages/index.astro",
-        r"""I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.""",
-        r"""I design, specify and validate tools for digital analytics. AI coding agents implement them; I review the results and decide what ships.""",
+        r"""<p class="hero-sub">Tools, workflows and systems I designed for measurement and AI agents. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide.</p>""",
+        r"""<p class="hero-sub" style="margin-bottom: var(--au-space-4)">I design tools and workflows that help digital analytics teams find tracking and consent issues, check data layer implementations, and make QA repeatable.</p>
+    <p class="hero-sub">AI coding agents build the tools to my specifications. I test the results and decide what ships.</p>""",
     ),
     # 2) Custom Agent OS: Privatemode routing is in development, current and planned functions separated
     (
@@ -58,8 +59,9 @@ EDITS = [
     (
         "tests/dist.test.ts",
         r"""assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I'm an analytics consultant, not a software developer: I define and specify, AI agents write the code, and I review, test and decide\./);""",
-        r"""assert.match(html, /Tools, workflows and systems I designed for measurement and AI agents\. I design, specify and validate tools for digital analytics\. AI coding agents implement them; I review the results and decide what ships\./);
-  assert.doesNotMatch(html, /analytics consultant, not a software developer/);""",
+        r"""assert.match(html, /<p class="hero-sub"[^>]*>I design tools and workflows that help digital analytics teams find tracking and consent issues, check data layer implementations, and make QA repeatable\.<\/p>/);
+  assert.match(html, /<p class="hero-sub"[^>]*>AI coding agents build the tools to my specifications\. I test the results and decide what ships\.<\/p>/);
+  assert.doesNotMatch(html, /Tools, workflows and systems I designed|analytics consultant, not a software developer|I design, specify and validate tools/);""",
     ),
     (
         "tests/dist.test.ts",
@@ -82,7 +84,7 @@ EDITS = [
     (
         "tests/dist.test.ts",
         r"""  assert.match(dl, /No more alignment rounds/);""",
-        r"""  assert.match(dl, /Fewer QA rounds between analysts and developers\./);
+        r"""  assert.match(dl, /Fewer QA rounds between analysts and developers\.");
   assert.doesNotMatch(dl, /No more alignment rounds/);""",
     ),
 ]
