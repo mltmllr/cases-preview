@@ -8,4 +8,4 @@ Preview of [mltmllr/cases](https://github.com/mltmllr/cases), built from the bra
 - To refresh after the branch changes: Actions -> Preview to GitHub Pages -> Run workflow.
 - Delete this repository once the PR is merged.
 
-Last rebuild requested for `portfolio-update` at 5287c38 (consent case study, final text).
+Last rebuild requested for `portfolio-update` at 917122d (final update round).
